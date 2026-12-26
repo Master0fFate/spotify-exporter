@@ -29,12 +29,20 @@ class Playlist:
     owner: str
     description: str = ""
     snapshot_id: str = ""
+    cover_url: str = ""
 
 
 def playlist_from_api(item):
     owner = item.get("owner") or {}
     summary = item.get("items", item.get("tracks")) or {}
+    images = [
+        image
+        for image in item.get("images") or []
+        if isinstance(image, dict) and isinstance(image.get("url"), str)
+    ]
+    # Spotify orders images from largest to smallest. Prefer the thumbnail.
     return Playlist(
+        cover_url=images[-1]["url"] if images else "",
         id=item["id"],
         name=item.get("name") or "Untitled playlist",
         track_count=summary.get("total") or 0,

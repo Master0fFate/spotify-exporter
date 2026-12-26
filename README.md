@@ -2,7 +2,13 @@
 
 A Python 3.10+ desktop app for exporting Spotify playlist **metadata** to CSV,
 JSON, plain text, Markdown, or a Discord webhook. It does not download audio.
-The familiar dark interface, search, sorting, multi-selection and batch export remain.
+Search by playlist, owner or description. Select visible rows to review the item count, then choose a format from the export panel.
+
+![Playlist library and export controls](docs/library.png)
+
+*Offline example with sample playlists.* The library requests visible thumbnails from Spotify over HTTPS. No access token is sent with cover requests. Covers stay in memory and never enter exports. A record sleeve stands in for missing artwork.
+
+Use Ctrl+F (Command+F on macOS) to search. Filtering hides selections from the export until they are visible again. Sorting and refreshing keep selections by ID. The export panel scrolls independently in short windows.
 
 ## Install and run
 
@@ -21,7 +27,7 @@ Linux needs a graphical desktop and the system libraries required by Qt; on
 Debian/Ubuntu, `libegl1` and `libopengl0` are needed even for offscreen tests.
 Runtime dependencies are bounded in `pyproject.toml`; Spotipy 2.26 or newer is
 required for the current playlist-items endpoint. The test workflow covers Python
-3.10, 3.12 and 3.14 on Windows and Linux. macOS is not covered by CI.
+3.10, 3.12 and 3.14 on Windows, Linux and macOS.
 
 ## Connect to Spotify
 
@@ -162,7 +168,7 @@ provenance. It is a review inventory, not a claim of complete GPL/LGPL complianc
 To reproduce on Windows x64:
 
 ```powershell
-python -m pip install '.[dev]' 'pyinstaller==6.22.3'
+python -m pip install -c packaging/constraints-windows.txt '.[dev]' 'pyinstaller==6.22.3'
 ./scripts/build_windows.ps1
 ```
 
@@ -197,4 +203,4 @@ libraries to the user's temporary directory at startup. UPX compression is disab
 ## License
 
 Project source is MIT; dependencies retain their own licenses. Review dependency
-licenses, including Qt and QFluentWidgets, when distributing packaged binaries.
+licenses, including Qt and PyQt6, when distributing packaged binaries.

@@ -97,7 +97,7 @@ including Python. Installed-distribution inventory includes build tools and pack
 that may not be present in the executable; bundled-file-inventory lists its native/data
 archive. Python modules inside PYZ require the corresponding source/build inventory too.
 
-PyQt6, QFluentWidgets and FramelessWindow have GPL terms; bundled Qt has LGPL terms.
+PyQt6 has GPL terms; bundled Qt has LGPL terms.
 The executable is NOT represented as MIT-only. These notices do not by themselves
 satisfy all corresponding-source, Qt third-party-code or relinking obligations.
 No new license grant, source-availability promise or commercial license is asserted.

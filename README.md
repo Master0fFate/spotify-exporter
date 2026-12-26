@@ -204,3 +204,9 @@ libraries to the user's temporary directory at startup. UPX compression is disab
 
 Project source is MIT; dependencies retain their own licenses. Review dependency
 licenses, including Qt and PyQt6, when distributing packaged binaries.
+
+### Staging the 3.1.0 release
+
+The manual **Stage verified desktop release** workflow takes the Windows packaging run ID, the desktop test run ID and an empty draft tag such as `release-3`. Both runs must have passed on the same main commit as the workflow and draft. It verifies the executable against the build manifest, compares the bundled Qt files with pinned upstream wheels and assembles the source, license and checksum downloads. It leaves the draft unpublished.
+
+The assembly script uses the matching third-party sources and notices from `release-2` with verified hashes. It replaces the application source with the current commit. Review the dependency constraints, corresponding source, build instructions, wheel inventory and test counts before using it for another version.
